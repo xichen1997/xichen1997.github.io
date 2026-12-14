@@ -38,7 +38,7 @@ pagerSize = 10
     Content = """
 I write about computer architecture and high-performance computing.
 
-欢迎来到我的妙妙屋。这里有我折腾软硬件的笔记，也有[用代码画的风景](/gallery/)。
+欢迎来到我的妙妙屋。
 """
 
   [[params.socialIcons]]
