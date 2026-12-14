@@ -36,7 +36,7 @@ pagerSize = 10
   [params.homeInfoParams]
     Title = "Hi, I’m Xi Chen."
     Content = """
-I write about computer architecture and high-performance computing, from building a tiny CPU to tuning CUDA kernels. I also make art with code.
+I write about computer architecture and high-performance computing.
 
 欢迎来到我的妙妙屋。这里有我折腾软硬件的笔记，也有[用代码画的风景](/gallery/)。
 """
