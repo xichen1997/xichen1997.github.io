@@ -1,0 +1,57 @@
+{{- define "main" }}
+<section class="art-gallery" aria-labelledby="gallery-title">
+  <h1 id="gallery-title">{{ .Title }}</h1>
+  {{- range $work := .Params.works }}
+  <article class="artwork">
+    <a class="artwork-scene" href="{{ $work.url | relURL }}" aria-label="Enter scene — {{ $work.title }}">
+      {{- range $i, $view := $work.views }}
+        {{- $image := $.Resources.GetMatch $view.file }}
+        {{- $small := $image.Resize "800x webp q84" }}
+        <img class="artwork-view" src="{{ $image.RelPermalink }}"
+             srcset="{{ $small.RelPermalink }} 800w, {{ $image.RelPermalink }} {{ $image.Width }}w"
+             sizes="(max-width: 768px) calc(100vw - 28px), (max-width: 1072px) calc(100vw - 48px), 1024px"
+             width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ $view.alt }}"
+             {{ if $i }}hidden loading="lazy"{{ else }}fetchpriority="high"{{ end }}>
+      {{- end }}
+      <span class="artwork-open">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.7a.8.8 0 0 1 1.2-.7l9 5.3a.8.8 0 0 1 0 1.4l-9 5.3a.8.8 0 0 1-1.2-.7Z"/></svg>
+        Enter scene
+      </span>
+    </a>
+    <div class="artwork-caption">
+      <div>
+        <h2><a href="{{ $work.url | relURL }}">{{ $work.title }}</a></h2>
+        <p lang="zh-Hans">{{ $work.subtitle }}</p>
+      </div>
+      {{- if gt (len $work.views) 1 }}
+      <div class="artwork-views" role="group" aria-label="Preview {{ $work.title }}" hidden>
+        {{- range $i, $view := $work.views }}
+        {{- $thumb := ($.Resources.GetMatch $view.file).Resize "192x webp q82" }}
+        <button type="button" title="{{ $view.name }}" aria-label="{{ $view.name }}" aria-pressed="{{ eq $i 0 }}">
+          <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="">
+        </button>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </article>
+  {{- end }}
+</section>
+<script>
+  document.querySelectorAll('.artwork').forEach(work => {
+    const group = work.querySelector('.artwork-views');
+    if (!group) return;
+    const views = work.querySelectorAll('.artwork-view');
+    const buttons = group.querySelectorAll('button');
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        views.forEach((view, i) => {
+          view.hidden = i !== index;
+          buttons[i].setAttribute('aria-pressed', String(i === index));
+        });
+      });
+    });
+    group.hidden = false;
+  });
+</script>
+{{- end }}

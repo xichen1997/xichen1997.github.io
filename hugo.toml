@@ -8,7 +8,7 @@ pagerSize = 10
 
 [params]
   author = "Xi Chen"
-  description = "Here is my blog to record my projects, articles and ideas. 欢迎来到我的妙妙屋。"
+  description = "Xi Chen’s notes on high-performance computing, CPU design, and making art with code. 欢迎来到我的妙妙屋。"
 
   # Dark mode
   defaultTheme = "dark"
@@ -34,12 +34,12 @@ pagerSize = 10
   math = true
 
   [params.homeInfoParams]
-    Title = "Xi's Blog"
+    Title = "Hi, I’m Xi Chen."
     Content = """
-    Welcome to my blog! Here I share my thoughts on computer science, high-performance computing, and technology.
+I write about computer architecture and high-performance computing, from building a tiny CPU to tuning CUDA kernels. I also make art with code.
 
-    欢迎来到我的妙妙屋。
-    """
+欢迎来到我的妙妙屋。这里有我折腾软硬件的笔记，也有[用代码画的风景](/gallery/)。
+"""
 
   [[params.socialIcons]]
     name = "github"
@@ -55,6 +55,12 @@ pagerSize = 10
     name = "Posts"
     url = "/posts/"
     weight = 10
+
+  [[menu.main]]
+    identifier = "gallery"
+    name = "Gallery"
+    url = "/gallery/"
+    weight = 15
 
   [[menu.main]]
     identifier = "tags"

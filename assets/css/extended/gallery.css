@@ -1,0 +1,116 @@
+.home-info .entry-content {
+  display: block;
+  overflow: visible;
+  color: var(--content);
+  max-width: 65ch;
+  line-height: 1.7;
+}
+.home-info .entry-content p + p { margin-top: .7em; }
+.home-info .entry-content a {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-color: var(--secondary);
+}
+.home-info .entry-content a:hover { text-decoration-color: currentColor; }
+.home-info .social-icons a:first-child { padding-inline-start: 0; }
+
+.main:has(> .art-gallery) { --main-width: var(--nav-width); }
+.art-gallery h1 {
+  font-size: clamp(32px, 4vw, 40px);
+  margin: .25em 0 .55em;
+  letter-spacing: -.035em;
+}
+.art-gallery [hidden] { display: none; }
+.artwork + .artwork { margin-top: 3rem; }
+.artwork-scene {
+  display: block;
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #192c3c;
+}
+.artwork-view {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.08;
+  object-fit: cover;
+  object-position: center 54%;
+}
+.artwork-open {
+  position: absolute;
+  inset: auto var(--gap) var(--gap) auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 19px;
+  border-radius: 30px;
+  border: 1px solid #ffffff70;
+  background: #0a1621d9;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.artwork-scene:is(:hover,:focus-visible) .artwork-open {
+  background: #fff;
+  color: #101822;
+}
+.artwork-caption {
+  margin: 20px 0 var(--gap);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.artwork h2 {
+  font-size: clamp(23px, 2.5vw, 28px);
+  letter-spacing: -.02em;
+}
+.artwork-caption p {
+  color: var(--secondary);
+  letter-spacing: .14em;
+  font-size: 15px;
+  margin-top: 5px;
+}
+.artwork-views {
+  display: flex;
+  gap: 12px;
+  padding: 4px;
+}
+.artwork-views button {
+  width: clamp(74px, 9vw, 96px);
+  border-radius: 5px;
+  overflow: hidden;
+  opacity: .68;
+}
+.artwork-views img { width: 100%; height: auto; }
+.artwork-views button:hover,
+.artwork-views button[aria-pressed=true] { opacity: 1; }
+.artwork-views button[aria-pressed=true] {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.art-gallery :is(a,button):focus-visible {
+  outline: 3px solid #388bd5;
+  outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  .artwork-view { aspect-ratio: 1.6; }
+  .artwork-caption { margin-top: 16px; }
+  .artwork-views { width: 100%; }
+  .artwork-views button { flex: 1; }
+  .artwork-open {
+    font-size: 13px;
+    gap: 6px;
+    padding: 8px 13px;
+  }
+}
+@media (max-width: 520px) {
+  .nav #menu {
+    flex: 1 0 calc(100% - 2 * var(--gap));
+    justify-content: space-between;
+    line-height: 44px;
+  }
+  .nav #menu li + li { margin-inline-start: 0; }
+}
